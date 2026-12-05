@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.cs diff=csharp text
+*.cginc text
+*.shader text
+*.json text
+*.xml text
+
+*.mat *.anim *.unity *.prefab *.physicsMaterial(2D) *.asset *.meta *.controller → merge=unityyamlmerge eol=lf
+
+images (.psd .png .jpg .jpeg .tga .tif .tiff .exr .hdr .cubemap)
+3D/DCC files (.fbx .obj .blend .ma .mb)
+audio (.mp3 .wav .ogg .aif)
+video (.mp4 .mov .webm)
+misc (.unitypackage .ttf .otf .dll .so .a .lib)

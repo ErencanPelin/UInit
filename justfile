@@ -34,11 +34,11 @@ publish:
     ./scripts/publish.sh
 
 # Init a package project into the test environment
-init-test-package:
+init-test-package: test-env
     cd .test-env && uinit init --template package MyTestPackage
 
 # Init a game project into the test environment
-init-test-game:
+init-test-game: test-env
     cd .test-env && uinit init --template game MyTestGame
 
 # Format, lint, etc

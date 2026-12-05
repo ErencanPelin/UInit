@@ -5,7 +5,8 @@ use std::collections::HashMap;
 use crate::{
     config::UinitConfig,
     constants::{
-        CHANGELOG_TEMPLATE, GITIGNORE_TEMPLATE, LICENSE_JINJA, PACKAGE_JINJA, README_JINJA,
+        CHANGELOG_TEMPLATE, GITATTRIBUTES_TEMPLATE, GITIGNORE_TEMPLATE, LICENSE_JINJA,
+        PACKAGE_JINJA, README_JINJA,
     },
     fs::FileSystem,
     project_context::ProjectContext,
@@ -26,14 +27,8 @@ pub fn init_project(
         ctx.project_name, ctx.project_type
     );
 
-    create_from_template(
-        ctx,
-        unity_project,
-        reporter,
-        fs,
-        project_template_registry,
-    )
-    .with_context(|| format!("Failed to apply template: {}", ctx.project_type))?;
+    create_from_template(ctx, unity_project, reporter, fs, project_template_registry)
+        .with_context(|| format!("Failed to apply template: {}", ctx.project_type))?;
 
     modify_project_settings(ctx, unity_project, reporter, fs)
         .with_context(|| "Failed to update Unity ProjectSettings.asset.")?;
@@ -72,6 +67,7 @@ fn create_from_template(
     let template_map = HashMap::from([
         ("CHANGELOG.md", CHANGELOG_TEMPLATE),
         (".gitignore", GITIGNORE_TEMPLATE),
+        (".gitattributes", GITATTRIBUTES_TEMPLATE),
         ("LICENSE", LICENSE_JINJA),
         ("package.json", PACKAGE_JINJA),
         ("README.md", README_JINJA),

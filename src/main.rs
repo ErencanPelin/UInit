@@ -38,7 +38,7 @@ use crate::{
 
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
-    let reporter = Reporter::new(cli.verbose, cli.no_prompts);
+    let reporter = Reporter::new(cli.verbose, cli.no_prompt);
     let fs = FileSystem::new(cli.dry_run);
     let project_template_registry = ProjectTemplateRegistry::load();
 
@@ -94,13 +94,9 @@ fn main() -> anyhow::Result<()> {
 
                 Commands::Ci { action } => match action {
                     CiActions::List {} => ci::list_workflows(&reporter)?,
-                    CiActions::Add { host, workflow } => ci::handle_add_ci_workflow(
-                        host,
-                        workflow,
-                        &unity_project,
-                        &reporter,
-                        &fs,
-                    )?,
+                    CiActions::Add { host, workflow } => {
+                        ci::handle_add_ci_workflow(host, workflow, &unity_project, &reporter, &fs)?
+                    }
                 },
 
                 Commands::Feature {
@@ -151,7 +147,9 @@ fn main() -> anyhow::Result<()> {
         }
     }
 
-    version::check_for_updates(&reporter)?;
+    if !cli.no_update_check {
+        version::check_for_updates(&reporter)?;
+    }
 
     Ok(())
 }

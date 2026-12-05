@@ -92,8 +92,9 @@ uinit doctor
 |Flag|Description|
 |-|-|
 |`--verbose`|Show detailed information while the command runs|
-|`--no-prompt`|Automatically responds 'yes' to any command that asks for confirmation. Useful for CICD pipelines
-|`--dry-run`|Outputs changes that will occur when run without the `--dry-run` flag. Let's you preview changes before they are actually made.
+|`--no-prompt`|Automatically responds 'yes' to any command that asks for confirmation. Useful for CICD pipelines.|
+|`--dry-run`|Outputs changes that will occur when run without the `--dry-run` flag. Let's you preview changes before they are actually made.|
+|`--no-update-check`|Skips the update check that runs at the end of uinit commands to inform you if a newer version is available.|
 
 ```sh
 # e.g.

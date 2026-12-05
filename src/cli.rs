@@ -14,11 +14,15 @@ pub struct Cli {
 
     /// Always respond 'yes' to any prompts that might appear
     #[arg(short, long, global = true, default_value_t = false)]
-    pub no_prompts: bool,
+    pub no_prompt: bool,
 
     /// Dry run mode. Show what would be done without making any changes.
     #[arg(short, long, global = true, default_value_t = false)]
     pub dry_run: bool,
+
+    /// Dry run mode. Show what would be done without making any changes.
+    #[arg(long, global = true, default_value_t = false)]
+    pub no_update_check: bool,
 }
 
 #[derive(Subcommand)]

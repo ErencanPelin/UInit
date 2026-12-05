@@ -14,11 +14,6 @@ if git rev-parse "$tag" >/dev/null 2>&1; then
     exit 1
 fi
 
-if git rev-parse "$tag" >/dev/null 2>&1; then
-    echo "Tag $tag already exists locally - did you forget to bump the version in Cargo.toml?"
-    exit 1
-fi
-
 echo "Tagging and pushing $tag..."
 git tag "$tag"
 git push origin "$tag"

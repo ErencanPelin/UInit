@@ -8,6 +8,7 @@ pub const DEFAULT_EMAIL: &str = "";
 pub const PACKAGE_JINJA: &str = include_str!("./resources/templates/package.json.jinja2");
 pub const LICENSE_JINJA: &str = include_str!("./resources/templates/LICENSE.jinja2");
 pub const GITIGNORE_TEMPLATE: &str = include_str!("./resources/templates/.gitignore");
+pub const GITATTRIBUTES_TEMPLATE: &str = include_str!("./resources/templates/.gitattributes");
 pub const CHANGELOG_TEMPLATE: &str = include_str!("./resources/templates/CHANGELOG.md");
 pub const README_JINJA: &str = include_str!("./resources/templates/README.md.jinja2");
 pub const ASSEMBLY_DEF_RUNTIME_JINJA: &str =

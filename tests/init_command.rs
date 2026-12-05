@@ -29,6 +29,7 @@ fn init_game_creates_expected_folder_structure() {
         assert!(project.path().join(folder).is_dir());
     }
     assert!(project.path().join(".gitignore").is_file());
+    assert!(project.path().join(".gitattributes").is_file());
 }
 
 #[test]
@@ -75,6 +76,9 @@ fn init_package_creates_expected_folder_structure() {
     ] {
         assert!(project.path().join(file).is_file());
     }
+
+    assert!(project.path().join(".gitignore").is_file());
+    assert!(project.path().join(".gitattributes").is_file());
 }
 
 #[test]
@@ -104,4 +108,5 @@ fn init_with_dry_run_true_does_not_create_folder_structure() {
         assert!(!project.path().join(folder).is_dir());
     }
     assert!(!project.path().join(".gitignore").is_file());
+    assert!(!project.path().join(".gitattributes").is_file());
 }

@@ -5,7 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0-Unreleased] - 2026-09-24
+## [2.0.1] - 2026-09-27
+### Added
+- .gitattributes file is now also created from a template on project init
+- `--no-update-check` global flag to turn off the default behaviour of checking if a new version of Uinit is available after every command 
+
+
+## [2.0.0] - 2026-09-24
 ### Added
 - Embedded Modules/Utils that are not downloaded when added, they are embedded into the binary so that you don't require an internet connection to use them
 - You can now specify where to add a module using the `--path` argument. By default they are added to the `/Scripts` folder
